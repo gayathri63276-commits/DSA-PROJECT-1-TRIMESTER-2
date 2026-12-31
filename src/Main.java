@@ -19,6 +19,9 @@ public class Main {
             System.out.println("4. Clear Text");
             System.out.println("5. Show Text Length");
             System.out.println("6. Exit");
+            System.out.println("6. Undo");
+            System.out.println("7. Redo");
+            System.out.println("8. Exit");
 
             System.out.print("Enter your choice: ");
             choice = sc.nextInt();
