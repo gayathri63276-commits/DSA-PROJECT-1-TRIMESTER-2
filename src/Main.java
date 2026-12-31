@@ -18,7 +18,6 @@ public class Main {
             System.out.println("3. Search Text");
             System.out.println("4. Clear Text");
             System.out.println("5. Show Text Length");
-            System.out.println("6. Exit");
             System.out.println("6. Undo");
             System.out.println("7. Redo");
             System.out.println("8. Exit");
@@ -58,6 +57,16 @@ public class Main {
                     break;
 
                 case 6:
+                    editor.setText(history.undo(editor.getText()));
+                    System.out.println("Undo completed!");
+                    break;
+
+                case 7:
+                    editor.setText(history.redo(editor.getText()));
+                    System.out.println("Redo completed!");
+                    break;
+
+                case 8:
                     System.out.println("Thank you for using NoteNest!");
                     break;
 
@@ -65,11 +74,8 @@ public class Main {
                     System.out.println("Invalid choice!");
             }
 
-        } while (choice != 6);
+        } while (choice != 8);
 
         sc.close();
     }
-    public String getText() {
-    return text.toString();
-}
 }
