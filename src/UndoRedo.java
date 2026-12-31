@@ -1,5 +1,4 @@
 
-
 import java.util.Stack;
 
 public class UndoRedo {
@@ -12,14 +11,21 @@ public class UndoRedo {
         redoStack.clear();
     }
 
-    public String undo() {
-        if (!undoStack.isEmpty()) {
-            return undoStack.pop();
+    public String undo(String currentText) {
+        if (undoStack.isEmpty()) {
+            return currentText;
         }
-        return "";
+
+        redoStack.push(currentText);
+        return undoStack.pop();
     }
 
-    public void redo(String text) {
-        redoStack.push(text);
+    public String redo(String currentText) {
+        if (redoStack.isEmpty()) {
+            return currentText;
+        }
+
+        undoStack.push(currentText);
+        return redoStack.pop();
     }
 }
