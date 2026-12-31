@@ -6,18 +6,14 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
 
+        TextEditor editor = new TextEditor();
+        UndoRedo history = new UndoRedo();
+
         System.out.println("===== Welcome to NoteNest =====");
-        System.out.println("1. Insert Text");
-        System.out.println("2. Display Text");
-        System.out.println("3. Search Text");
-        System.out.println("4. Clear Text");
-        System.out.println("5. Exit");
 
-        System.out.print("Enter your choice: ");
-        int choice = sc.nextInt();
-
-        System.out.println("You selected option: " + choice);
+        // We will add the menu operations here next.
 
         sc.close();
     }
 }
+
