@@ -25,4 +25,7 @@ public class TextEditor {
     text.setLength(0);
     text.append(newText);
 }
+    public String getText() {
+    return text.toString();
+}
 }
