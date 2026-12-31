@@ -18,4 +18,7 @@ public class TextEditor {
     public boolean searchText(String word) {
     return text.toString().contains(word);
 }
+    public int getTextLength() {
+    return text.length();
+}
 }
