@@ -1,1 +1,18 @@
+public class TextEditor {
+    private StringBuilder text = new StringBuilder();
 
+    // Insert text
+    public void insertText(String input) {
+        text.append(input);
+    }
+
+    // Display text
+    public void displayText() {
+        System.out.println(text.toString());
+    }
+
+    // Clear text
+    public void clearText() {
+        text.setLength(0);
+    }
+}
