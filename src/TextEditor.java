@@ -21,4 +21,8 @@ public class TextEditor {
     public int getTextLength() {
     return text.length();
 }
+    public void setText(String newText) {
+    text.setLength(0);
+    text.append(newText);
+}
 }
