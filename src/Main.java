@@ -9,11 +9,64 @@ public class Main {
         TextEditor editor = new TextEditor();
         UndoRedo history = new UndoRedo();
 
-        System.out.println("===== Welcome to NoteNest =====");
+        int choice;
 
-        // We will add the menu operations here next.
+        do {
+            System.out.println("\n===== Welcome to NoteNest =====");
+            System.out.println("1. Insert Text");
+            System.out.println("2. Display Text");
+            System.out.println("3. Search Text");
+            System.out.println("4. Clear Text");
+            System.out.println("5. Show Text Length");
+            System.out.println("6. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter text: ");
+                    String input = sc.nextLine();
+                    history.saveState(editor.getText());
+                    editor.insertText(input);
+                    break;
+
+                case 2:
+                    editor.displayText();
+                    break;
+
+                case 3:
+                    System.out.print("Enter word to search: ");
+                    String word = sc.nextLine();
+                    System.out.println(editor.searchText(word)
+                            ? "Word found!" : "Word not found!");
+                    break;
+
+                case 4:
+                    history.saveState(editor.getText());
+                    editor.clearText();
+                    System.out.println("Text cleared!");
+                    break;
+
+                case 5:
+                    System.out.println("Text length: " + editor.getTextLength());
+                    break;
+
+                case 6:
+                    System.out.println("Thank you for using NoteNest!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 6);
 
         sc.close();
     }
+    public String getText() {
+    return text.toString();
 }
-
+}
